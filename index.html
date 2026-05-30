@@ -5,38 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>財富流 — 財富自由追蹤</title>
   <style>
-    /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cream:       #F9F5F0;
-      --brown:       #3E2115;
-      --brown-light: #A47551;
-      --gold:        #C9A84C;
-      --gold-bright: #FFD700;
-      --crimson:     #CF202E;
-      --bg:          #1A0F08;
-      --card:        #2A1810;
-      --card2:       #231409;
-      --border:      rgba(196,168,76,0.18);
-      --radius:      20px;
-      --radius-sm:   12px;
+      --bg:        #111111;
+      --bg2:       #1C1C1C;
+      --bg3:       #242424;
+      --gold1:     #FFD060;
+      --gold2:     #C9860A;
+      --gold3:     #8B5E00;
+      --orange:    #E07820;
+      --orange2:   #F59820;
+      --white:     #FFFFFF;
+      --gray:      #AAAAAA;
+      --gray2:     #555555;
+      --border:    rgba(255,200,60,0.18);
+      --radius:    18px;
+      --radius-sm: 10px;
     }
 
     html, body {
       height: 100%;
       font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
       background: var(--bg);
-      color: var(--cream);
+      color: var(--white);
       overflow: hidden;
     }
 
-    /* ── Slide Container ── */
+    /* ── geometric bg layer ── */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,208,96,0.04) 0%, transparent 40%),
+        linear-gradient(225deg, rgba(224,120,32,0.06) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* angled shape top-left */
+    body::after {
+      content: "";
+      position: fixed;
+      top: -80px; left: -80px;
+      width: 420px; height: 420px;
+      background: linear-gradient(135deg, rgba(201,134,10,0.10) 0%, transparent 60%);
+      transform: rotate(-18deg);
+      border-radius: 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Deck ── */
     .deck {
       width: 100vw;
       height: 100vh;
       position: relative;
       overflow: hidden;
+      z-index: 1;
     }
 
     .slide {
@@ -46,56 +73,83 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 48px 60px;
-      transition: transform 0.6s cubic-bezier(0.77,0,0.175,1),
-                  opacity  0.6s ease;
+      padding: 48px 64px;
+      transition: transform 0.55s cubic-bezier(0.77,0,0.175,1), opacity 0.55s ease;
       will-change: transform, opacity;
     }
-    .slide.active          { transform: translateX(0);     opacity: 1; }
-    .slide.left            { transform: translateX(-100%); opacity: 0; }
-    .slide.right           { transform: translateX(100%);  opacity: 0; }
+    .slide.active { transform: translateX(0);     opacity: 1; }
+    .slide.left   { transform: translateX(-100%); opacity: 0; }
+    .slide.right  { transform: translateX(100%);  opacity: 0; }
 
-    /* ── Slide 1 — Progress ── */
-    .slide-1 {
-      gap: 40px;
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 80%, rgba(62,33,21,0.6) 0%, transparent 60%),
-        var(--bg);
+    /* diagonal accent line */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,200,60,0.028) 100%);
+      clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+      pointer-events: none;
     }
 
+    /* ── SLIDE 1 ── */
+    .slide-1 { gap: 36px; }
+
     .eyebrow {
-      font-size: 13px;
-      letter-spacing: 0.18em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--gold);
-      opacity: 0.85;
+      color: var(--orange2);
+      font-weight: 500;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--orange2);
+      opacity: 0.6;
     }
 
     h1.main-title {
-      font-size: clamp(28px, 4vw, 52px);
-      font-weight: 700;
-      color: var(--cream);
+      font-size: clamp(26px, 3.6vw, 50px);
+      font-weight: 900;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: 0.04em;
-    }
-    h1.main-title em {
-      font-style: normal;
-      color: var(--gold);
+      background: linear-gradient(160deg, #FFE87A 0%, #FFB800 40%, #C9860A 80%, #8B5E00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 12px rgba(255,184,0,0.25));
     }
 
     /* ── Progress Card ── */
     .progress-card {
       width: 100%;
-      max-width: 680px;
-      background: var(--card);
+      max-width: 660px;
+      background: var(--bg2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 36px 40px;
+      padding: 32px 36px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* card top accent stripe */
+    .progress-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold2), var(--gold1), var(--orange));
+      border-radius: 3px 3px 0 0;
     }
 
     .progress-header {
@@ -104,102 +158,115 @@
       align-items: flex-end;
     }
     .progress-label {
-      font-size: 13px;
-      color: var(--brown-light);
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
     .progress-pct {
-      font-size: 42px;
-      font-weight: 700;
-      color: var(--gold-bright);
+      font-size: 44px;
+      font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1;
+      background: linear-gradient(135deg, #FFE060 0%, #FFB800 60%, #E07820 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    /* track */
     .bar-track {
       width: 100%;
-      height: 14px;
+      height: 12px;
       background: rgba(255,255,255,0.07);
       border-radius: 100px;
       overflow: hidden;
-      position: relative;
     }
     .bar-fill {
       height: 100%;
       border-radius: 100px;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
-      box-shadow: 0 0 16px rgba(255,215,0,0.45);
+      background: linear-gradient(90deg, var(--gold2) 0%, var(--gold1) 55%, var(--orange2) 100%);
+      box-shadow: 0 0 18px rgba(255,184,0,0.5);
       transition: width 1.4s cubic-bezier(0.22,1,0.36,1);
-      width: 0; /* animated via JS */
+      width: 0;
     }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
-      color: var(--brown-light);
+      font-size: 13px;
+      color: var(--gray);
     }
-    .progress-meta strong {
-      color: var(--cream);
-      font-weight: 600;
-    }
+    .progress-meta strong { color: var(--white); font-weight: 600; }
 
-    /* ── Mini stats row ── */
+    /* ── Stats row ── */
     .stats-row {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
     }
     .stat-box {
       flex: 1;
-      background: var(--card2);
-      border: 1px solid var(--border);
+      background: var(--bg3);
+      border: 1px solid rgba(255,255,255,0.06);
       border-radius: var(--radius-sm);
-      padding: 20px 24px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .stat-label {
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--brown-light);
+      color: var(--gray2);
     }
     .stat-value {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
-      color: var(--cream);
+      color: var(--white);
       letter-spacing: -0.01em;
     }
-    .stat-value.highlight { color: var(--gold-bright); }
-    .stat-value.muted     { color: var(--brown-light); }
-
-    /* ── Slide 2 — Records ── */
-    .slide-2 {
-      gap: 32px;
-      background:
-        radial-gradient(ellipse at 80% 10%, rgba(201,168,76,0.06) 0%, transparent 55%),
-        var(--bg);
+    .stat-value.gold   {
+      background: linear-gradient(135deg, #FFE060 0%, #FFB800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
+    .stat-value.orange { color: var(--orange2); }
+    .stat-value.dim    { color: var(--gray); }
+
+    /* ── SLIDE 2 ── */
+    .slide-2 { gap: 28px; }
 
     h2.page-title {
-      font-size: clamp(22px, 3vw, 36px);
-      font-weight: 700;
-      color: var(--cream);
+      font-size: clamp(20px, 2.8vw, 34px);
+      font-weight: 800;
       align-self: flex-start;
+      letter-spacing: 0.04em;
     }
-    h2.page-title span { color: var(--gold); }
+    h2.page-title span {
+      background: linear-gradient(135deg, #FFE060 0%, #E07820 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
     .table-wrap {
       width: 100%;
-      max-width: 760px;
-      background: var(--card);
+      max-width: 720px;
+      background: var(--bg2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      position: relative;
+    }
+    .table-wrap::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold2), var(--gold1), var(--orange));
     }
 
     table {
@@ -207,57 +274,57 @@
       border-collapse: collapse;
       font-size: 15px;
     }
-    thead tr {
-      background: rgba(201,168,76,0.12);
-    }
+    thead tr { background: rgba(255,184,0,0.07); }
     thead th {
       padding: 16px 24px;
       text-align: left;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--orange2);
       font-weight: 600;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
     tbody tr {
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
       transition: background 0.2s;
     }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: rgba(255,255,255,0.03); }
-    tbody td {
-      padding: 18px 24px;
-      color: var(--cream);
-      vertical-align: middle;
-    }
-    td.date   { color: var(--brown-light); font-size: 14px; white-space: nowrap; }
-    td.person { font-weight: 600; }
+    tbody td { padding: 18px 24px; vertical-align: middle; }
+    td.date   { color: var(--gray); font-size: 13px; white-space: nowrap; }
+    td.person { font-weight: 600; color: var(--white); }
     td.amount {
       font-weight: 700;
-      color: var(--gold-bright);
-      font-variant-numeric: tabular-nums;
       text-align: right;
+      background: linear-gradient(135deg, #FFE060 0%, #FFB800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-variant-numeric: tabular-nums;
     }
-    tfoot tr { background: rgba(201,168,76,0.07); }
+    tfoot tr { background: rgba(255,184,0,0.05); }
     tfoot td {
       padding: 16px 24px;
       font-size: 13px;
-      color: var(--brown-light);
-      border-top: 1px solid var(--border);
+      color: var(--gray);
+      border-top: 1px solid rgba(255,255,255,0.06);
     }
-    tfoot td.total-label { font-weight: 600; color: var(--cream); }
+    tfoot td.total-label { font-weight: 600; color: var(--white); }
     tfoot td.total-value {
       font-size: 18px;
       font-weight: 700;
-      color: var(--gold-bright);
       text-align: right;
+      background: linear-gradient(135deg, #FFE060 0%, #E07820 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     /* ── Nav dots ── */
     .dots {
       position: fixed;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -265,90 +332,93 @@
       z-index: 100;
     }
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: rgba(255,255,255,0.2);
       cursor: pointer;
       transition: background 0.3s, transform 0.3s;
     }
-    .dot.active {
-      background: var(--gold);
-      transform: scale(1.3);
-    }
+    .dot.active { background: var(--gold1); transform: scale(1.4); }
 
-    /* ── Arrow buttons ── */
+    /* ── Arrows ── */
     .arrow {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,200,60,0.15);
       border-radius: 50%;
-      width: 44px;
-      height: 44px;
+      width: 42px; height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
       z-index: 100;
-      color: var(--brown-light);
+      color: var(--gray2);
       font-size: 18px;
       user-select: none;
     }
-    .arrow:hover { background: rgba(255,255,255,0.12); color: var(--gold); }
-    .arrow-prev { left: 24px; }
-    .arrow-next { right: 24px; }
-    .arrow[disabled] { opacity: 0.2; pointer-events: none; }
+    .arrow:hover { background: rgba(255,184,0,0.12); color: var(--gold1); }
+    .arrow[disabled] { opacity: 0.15; pointer-events: none; }
+    .arrow-prev { left: 20px; }
+    .arrow-next { right: 20px; }
 
-    /* ── Page counter ── */
+    /* ── Brand / page counter ── */
     .page-counter {
-      position: fixed;
-      top: 24px;
-      right: 32px;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      color: var(--brown-light);
-      z-index: 100;
+      position: fixed; top: 22px; right: 28px;
+      font-size: 11px; letter-spacing: 0.12em;
+      color: var(--gray2); z-index: 100;
     }
-
-    /* ── Brand watermark ── */
     .brand {
-      position: fixed;
-      top: 24px;
-      left: 32px;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      opacity: 0.55;
-      z-index: 100;
-      text-transform: uppercase;
+      position: fixed; top: 22px; left: 28px;
+      font-size: 11px; letter-spacing: 0.16em;
+      color: var(--orange); opacity: 0.7;
+      z-index: 100; text-transform: uppercase;
+      font-weight: 600;
     }
 
-    /* ── Responsive ── */
+    /* ── Sparkle decoration ── */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+    }
+    .sparkle svg { opacity: 0.55; }
+
     @media (max-width: 600px) {
-      .slide { padding: 32px 20px; }
+      .slide { padding: 28px 18px; }
       .stats-row { flex-direction: column; }
-      .progress-card { padding: 24px 20px; }
-      thead th, tbody td, tfoot td { padding: 14px 16px; }
+      .progress-card { padding: 22px 18px; }
+      thead th, tbody td, tfoot td { padding: 12px 14px; }
     }
   </style>
 </head>
 <body>
 
-<div class="brand">問大師家族辦公室</div>
+<div class="brand">財富流 · Wealth Flow</div>
 <div class="page-counter" id="pageCounter">1 / 2</div>
 
 <div class="deck" id="deck">
 
-  <!-- Slide 1: Progress -->
+  <!-- ── Slide 1 ── -->
   <div class="slide slide-1 active" data-index="0">
+
+    <!-- sparkle top-left -->
+    <div class="sparkle" style="top:12%;left:8%">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 L26 22 L44 24 L26 26 L24 44 L22 26 L4 24 L22 22 Z" fill="#FFD060"/>
+      </svg>
+    </div>
+    <div class="sparkle" style="top:18%;left:12%">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2 L11 9 L18 10 L11 11 L10 18 L9 11 L2 10 L9 9 Z" fill="#FFB800"/>
+      </svg>
+    </div>
 
     <p class="eyebrow">Wealth Flow · 財富自由計畫</p>
 
     <h1 class="main-title">
-      財富流，<em>帶領我們</em><br>走向財富自由
+      財富流，帶領我們<br>走向財富自由
     </h1>
 
     <div class="progress-card">
@@ -370,21 +440,21 @@
     <div class="stats-row">
       <div class="stat-box">
         <p class="stat-label">目前累積</p>
-        <p class="stat-value highlight" id="statCurrent">4,000 元</p>
+        <p class="stat-value gold" id="statCurrent">4,000 元</p>
       </div>
       <div class="stat-box">
         <p class="stat-label">目標金額</p>
-        <p class="stat-value muted">36,000 元</p>
+        <p class="stat-value dim">36,000 元</p>
       </div>
       <div class="stat-box">
         <p class="stat-label">距離目標</p>
-        <p class="stat-value" id="statRemain">32,000 元</p>
+        <p class="stat-value orange" id="statRemain">32,000 元</p>
       </div>
     </div>
 
   </div>
 
-  <!-- Slide 2: Records -->
+  <!-- ── Slide 2 ── -->
   <div class="slide slide-2 right" data-index="1">
 
     <h2 class="page-title">現金帳戶<span>記錄明細</span></h2>
@@ -398,9 +468,7 @@
             <th style="text-align:right">金額</th>
           </tr>
         </thead>
-        <tbody id="recordsBody">
-          <!-- filled by JS -->
-        </tbody>
+        <tbody id="recordsBody"></tbody>
         <tfoot>
           <tr>
             <td class="total-label" colspan="2">合計</td>
@@ -414,24 +482,21 @@
 
 </div>
 
-<!-- Navigation -->
-<button class="arrow arrow-prev" id="prevBtn" disabled onclick="goTo(currentSlide - 1)">‹</button>
-<button class="arrow arrow-next" id="nextBtn" onclick="goTo(currentSlide + 1)">›</button>
-
+<button class="arrow arrow-prev" id="prevBtn" disabled onclick="goTo(currentSlide-1)">‹</button>
+<button class="arrow arrow-next" id="nextBtn" onclick="goTo(currentSlide+1)">›</button>
 <div class="dots" id="dots"></div>
 
 <script>
-  /* ── Data ── */
   const GOAL = 36000;
   const records = [
     { date: "2026/05/24", person: "長旭", amount: 4000 },
   ];
 
-  const total = records.reduce((s, r) => s + r.amount, 0);
-  const pct   = Math.min(100, (total / GOAL) * 100);
+  const total  = records.reduce((s,r) => s + r.amount, 0);
+  const pct    = Math.min(100, (total / GOAL) * 100);
   const remain = GOAL - total;
 
-  /* ── Slide engine ── */
+  /* ── slide engine ── */
   let currentSlide = 0;
   const slides = document.querySelectorAll(".slide");
   const totalSlides = slides.length;
@@ -448,104 +513,70 @@
 
   function goTo(n) {
     if (n < 0 || n >= totalSlides) return;
-    const prev = currentSlide;
     currentSlide = n;
-
     slides.forEach((s, i) => {
-      s.className = "slide " + (
-        i === n       ? "active" :
-        i < n         ? "left"   : "right"
-      );
-      // detect slide type
-      if (s.classList.contains("slide-1")) s.classList.add("slide-1");
-      if (s.classList.contains("slide-2")) s.classList.add("slide-2");
+      s.classList.remove("active","left","right");
+      s.classList.add(i === n ? "active" : i < n ? "left" : "right");
     });
-
-    // re-apply type classes (they get wiped by className assignment above)
-    document.querySelectorAll(".slide").forEach((s, i) => {
-      s.classList.add("slide-" + (i + 1));
-    });
-
-    document.querySelectorAll(".dot").forEach((d, i) =>
-      d.classList.toggle("active", i === currentSlide)
-    );
+    document.querySelectorAll(".dot").forEach((d,i) =>
+      d.classList.toggle("active", i === currentSlide));
     document.getElementById("prevBtn").disabled = currentSlide === 0;
-    document.getElementById("nextBtn").disabled = currentSlide === totalSlides - 1;
-    document.getElementById("pageCounter").textContent =
-      `${currentSlide + 1} / ${totalSlides}`;
-
+    document.getElementById("nextBtn").disabled = currentSlide === totalSlides-1;
+    document.getElementById("pageCounter").textContent = `${currentSlide+1} / ${totalSlides}`;
     if (currentSlide === 0) animateProgress();
   }
 
-  /* ── Animate progress bar ── */
   function animateProgress() {
-    const fill     = document.getElementById("barFill");
-    const pctDisp  = document.getElementById("pctDisplay");
-    const currDisp = document.getElementById("currentAmt");
-
+    const fill    = document.getElementById("barFill");
+    const pctDisp = document.getElementById("pctDisplay");
+    const currDisp= document.getElementById("currentAmt");
     fill.style.width = "0";
     pctDisp.textContent = "0%";
     currDisp.textContent = "0 元";
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        fill.style.width = pct.toFixed(1) + "%";
-      });
-    });
-
-    // counter animation
-    const duration = 1400;
-    const start = performance.now();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fill.style.width = pct.toFixed(1) + "%";
+    }));
+    const dur = 1400, start = performance.now();
     function tick(now) {
-      const t = Math.min(1, (now - start) / duration);
-      const ease = 1 - Math.pow(1 - t, 3);
-      const cur  = Math.round(ease * total);
-      const p    = Math.min(100, (cur / GOAL) * 100);
-      pctDisp.textContent  = p.toFixed(1) + "%";
-      currDisp.textContent = cur.toLocaleString("zh-TW") + " 元";
+      const t = Math.min(1, (now-start)/dur);
+      const e = 1 - Math.pow(1-t, 3);
+      const c = Math.round(e * total);
+      pctDisp.textContent  = Math.min(100,(c/GOAL)*100).toFixed(1) + "%";
+      currDisp.textContent = c.toLocaleString("zh-TW") + " 元";
       if (t < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   }
 
-  /* ── Render records table ── */
   function renderTable() {
-    const tbody = document.getElementById("recordsBody");
-    tbody.innerHTML = records.map(r => `
-      <tr>
-        <td class="date">${r.date}</td>
-        <td class="person">${r.person}</td>
-        <td class="amount">+ ${r.amount.toLocaleString("zh-TW")} 元</td>
-      </tr>
-    `).join("");
+    document.getElementById("recordsBody").innerHTML =
+      records.map(r => `
+        <tr>
+          <td class="date">${r.date}</td>
+          <td class="person">${r.person}</td>
+          <td class="amount">+ ${r.amount.toLocaleString("zh-TW")} 元</td>
+        </tr>`).join("");
     document.getElementById("totalDisplay").textContent =
       total.toLocaleString("zh-TW") + " 元";
-
-    // update stat boxes
     document.getElementById("statCurrent").textContent =
       total.toLocaleString("zh-TW") + " 元";
     document.getElementById("statRemain").textContent =
       remain.toLocaleString("zh-TW") + " 元";
   }
 
-  /* ── Keyboard nav ── */
   document.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown")  goTo(currentSlide + 1);
-    if (e.key === "ArrowLeft"  || e.key === "ArrowUp")    goTo(currentSlide - 1);
+    if (e.key==="ArrowRight"||e.key==="ArrowDown") goTo(currentSlide+1);
+    if (e.key==="ArrowLeft" ||e.key==="ArrowUp")   goTo(currentSlide-1);
   });
-
-  /* ── Touch / swipe ── */
-  let touchStartX = 0;
-  document.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; });
+  let tx = 0;
+  document.addEventListener("touchstart", e => { tx = e.touches[0].clientX; });
   document.addEventListener("touchend",   e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dx = e.changedTouches[0].clientX - tx;
     if (Math.abs(dx) > 50) goTo(currentSlide + (dx < 0 ? 1 : -1));
   });
 
-  /* ── Init ── */
   buildDots();
   renderTable();
-  // slight delay so the bar animates on load
   setTimeout(animateProgress, 300);
 </script>
 </body>
