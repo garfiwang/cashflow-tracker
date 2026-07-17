@@ -303,6 +303,12 @@
       background-clip: text;
       font-variant-numeric: tabular-nums;
     }
+    td.amount.expense {
+      background: linear-gradient(135deg, #FF8E8E 0%, #FF3B30 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
     tfoot tr { background: rgba(255,184,0,0.05); }
     tfoot td {
       padding: 16px 24px;
@@ -490,11 +496,15 @@
   const GOAL = 36000;
   const records = [
     { date: "2026/05/24", person: "長旭", amount: 4000 },
+    { date: "2026/07/17", person: "Casey", amount: 10000 },
+    { date: "2026/07/17", person: "Rich", amount: 10000 },
+    { date: "2026/07/17", person: "僑僑", amount: 18888 },
+    { date: "2026/07/17", person: "支出網站費用", amount: -3888 },
   ];
 
   const total  = records.reduce((s,r) => s + r.amount, 0);
   const pct    = Math.min(100, (total / GOAL) * 100);
-  const remain = GOAL - total;
+  const remain = Math.max(0, GOAL - total);
 
   /* ── slide engine ── */
   let currentSlide = 0;
@@ -541,7 +551,7 @@
       const t = Math.min(1, (now-start)/dur);
       const e = 1 - Math.pow(1-t, 3);
       const c = Math.round(e * total);
-      pctDisp.textContent  = Math.min(100,(c/GOAL)*100).toFixed(1) + "%";
+      pctDisp.textContent  = ((c/GOAL)*100).toFixed(1) + "%";
       currDisp.textContent = c.toLocaleString("zh-TW") + " 元";
       if (t < 1) requestAnimationFrame(tick);
     }
@@ -550,12 +560,17 @@
 
   function renderTable() {
     document.getElementById("recordsBody").innerHTML =
-      records.map(r => `
-        <tr>
-          <td class="date">${r.date}</td>
-          <td class="person">${r.person}</td>
-          <td class="amount">+ ${r.amount.toLocaleString("zh-TW")} 元</td>
-        </tr>`).join("");
+      records.map(r => {
+        const isExpense = r.amount < 0;
+        const sign = isExpense ? "- " : "+ ";
+        const className = isExpense ? "expense" : "";
+        return `
+          <tr>
+            <td class="date">${r.date}</td>
+            <td class="person">${r.person}</td>
+            <td class="amount ${className}">${sign}${Math.abs(r.amount).toLocaleString("zh-TW")} 元</td>
+          </tr>`;
+      }).join("");
     document.getElementById("totalDisplay").textContent =
       total.toLocaleString("zh-TW") + " 元";
     document.getElementById("statCurrent").textContent =
